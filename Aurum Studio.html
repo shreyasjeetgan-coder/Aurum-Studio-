@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurum Studio | 3D and 2D websites, iOS and Android apps</title>
+<script>document.documentElement.className='js'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#090c16;--pn:#11162a;--ink:#f3ecd9;--mut:#a9a38f;--g1:#f4de94;--g2:#d9b44a;--g3:#8a6508;--ln:rgba(217,180,74,.28);color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden;scroll-behavior:smooth}
+a{color:var(--g1)}
+:focus-visible{outline:2px solid var(--g1);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:sticky;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 5vw;background:rgba(9,12,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.logo{font:700 24px 'Bodoni Moda',Didot,Georgia,serif;text-decoration:none;letter-spacing:.03em;color:var(--g1)}
+nav a.l{color:var(--mut);text-decoration:none;margin-right:22px;font-size:14px}nav a.l:hover{color:var(--g1)}
+.btn{display:inline-block;padding:14px 26px;border-radius:2px;border:1px solid var(--g2);background:transparent;font:700 15px Manrope,system-ui,sans-serif;text-decoration:none;color:var(--g1);cursor:pointer;transition:.25s;text-align:center}
+.btn:hover{background:rgba(217,180,74,.14)}
+.gold{background:linear-gradient(135deg,var(--g1),var(--g2) 50%,var(--g3));color:#171103;border-color:var(--g1);box-shadow:0 6px 26px rgba(217,180,74,.25)}
+.gold:hover{background:linear-gradient(135deg,#fff0b8,var(--g1) 50%,var(--g2));box-shadow:0 8px 34px rgba(217,180,74,.45)}
+.sm{padding:9px 18px;font-size:14px}
+h1,h2,h3{font-family:'Bodoni Moda',Didot,Georgia,serif;font-weight:500;line-height:1.08}
+.hero{position:relative;z-index:1;min-height:640px;display:flex;flex-direction:column;justify-content:center;padding:84px 5vw 70px}
+h1{font-size:clamp(40px,6vw,88px);max-width:7.2em;font-weight:700;background:linear-gradient(100deg,var(--g1),var(--g2) 45%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:430px;opacity:.9;margin:24px 0 32px;font-size:18px;text-shadow:0 2px 24px #000}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.hero>*{animation:in .9s both}.hero h1{animation-delay:.15s}.hero p{animation-delay:.4s}.hero .row{animation-delay:.6s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+section{position:relative;z-index:1;padding:90px 5vw;background:linear-gradient(180deg,rgba(9,12,22,.15),rgba(9,12,22,.92) 140px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font-size:clamp(32px,4.8vw,56px);max-width:14em;margin-bottom:14px}
+h2::after{content:"";display:block;width:64px;height:2px;background:var(--g2);margin-top:18px}
+.sub{color:var(--mut);max-width:520px;margin-bottom:44px}
+.svc{border-top:1px solid var(--ln)}
+.svc a{display:grid;grid-template-columns:1fr 1.4fr auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--ln);text-decoration:none;color:inherit;transition:.25s}
+.svc a:hover{padding-left:14px;background:linear-gradient(90deg,rgba(217,180,74,.1),transparent)}
+.svc h3{font-size:clamp(24px,3.2vw,38px)}.svc p{color:var(--mut)}.svc span{color:var(--g2);font-weight:700;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.plan{background:var(--pn);border:1px solid var(--ln);padding:32px 28px;display:flex;flex-direction:column;position:relative;border-radius:4px}
+.plan h3{font-size:34px;color:var(--g1)}.k{color:var(--mut);font-size:14px}
+.price{font:700 46px 'Bodoni Moda',Didot,Georgia,serif;margin:18px 0 6px}.price small{font:500 14px Manrope,sans-serif;color:var(--mut);margin-right:6px}
+.plan ul{list-style:none;padding:0;margin:18px 0 26px;flex:1}.plan li{padding:9px 0;border-top:1px solid rgba(217,180,74,.14);color:var(--mut);font-size:15px}
+.best{border:2px solid var(--g2);background:linear-gradient(180deg,#1a1d33,var(--pn));box-shadow:0 0 70px rgba(217,180,74,.18)}
+.best::before{content:"Most popular";position:absolute;top:-13px;left:28px;background:var(--g2);color:#171103;font:700 12px Manrope,sans-serif;padding:3px 12px;border-radius:2px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.av{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:700 34px 'Bodoni Moda',Didot,Georgia,serif;color:#171103;background:linear-gradient(135deg,var(--g1),var(--g2),var(--g3));margin-bottom:20px}
+.split h3{font-size:34px;margin-bottom:6px}.role{color:var(--g2);font-weight:700;margin-bottom:16px}.split p{color:var(--mut);margin-bottom:14px}
+blockquote{border-left:2px solid var(--g2);padding:2px 0 2px 18px;margin:0 0 22px;color:var(--mut)}
+.cd p{margin-bottom:22px}.cd b{color:var(--ink)}
+input,select,textarea{width:100%;background:var(--pn);border:1px solid var(--ln);color:var(--ink);padding:14px;border-radius:2px;font:inherit;margin-bottom:14px}
+footer{position:relative;z-index:1;padding:30px 5vw 96px;color:var(--mut);font-size:13px;background:rgba(9,12,22,.94)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25d366;color:#07240f;padding:12px 18px;border-radius:99px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.nr{display:flex;align-items:center}.nl{display:flex}
+.mb{display:none;margin-left:10px;background:none;border:1px solid var(--ln);color:var(--g1);padding:9px 14px;border-radius:2px;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative}
+.steps::before,.steps::after{content:"";position:absolute;left:22px;right:22px;top:22px;height:1px;background:var(--ln)}
+.steps::after{right:auto;width:calc((100% - 44px)*var(--f,1));height:2px;top:21px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.st b{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--g2);color:var(--g1);font:700 18px 'Bodoni Moda',Didot,Georgia,serif;margin-bottom:20px}
+.st h3{font-size:24px;margin-bottom:8px}.st p{color:var(--mut);font-size:15px}
+@media(max-width:800px){.logo{font-size:20px}.mb{display:block}.nl{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(9,12,22,.97);border-bottom:1px solid var(--ln);padding:8px 5vw 16px}nav.open .nl{display:flex}.nl a.l{margin:0;padding:12px 0;font-size:16px;border-bottom:1px solid var(--ln)}.hero{justify-content:flex-start;padding-top:60px;min-height:540px}.hero p{font-size:16px}.split{grid-template-columns:1fr;gap:44px}.svc a{grid-template-columns:1fr;gap:6px}.steps{grid-template-columns:1fr;gap:34px}.steps::before,.steps::after{left:22px;right:auto;top:22px;bottom:22px;width:1px;height:auto}.steps::after{width:2px;left:21px;bottom:auto;height:calc((100% - 44px)*var(--f,1))}.st{display:grid;grid-template-columns:44px 1fr;gap:18px}.st b{margin:0}}
+nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3))}
+.js .rv{opacity:0}
+.rv.in{animation:up .9s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}
+.rv[data-a=l].in{animation-name:fl}.rv[data-a=r].in{animation-name:fr}.rv[data-a=z].in{animation-name:zm}
+h2.rv.in{animation-name:hd;animation-duration:1.1s}
+.js h2::after{transform:scaleX(0);transform-origin:left;transition:transform 1s .4s}.js h2.in::after{transform:none}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fl{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes fr{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes zm{from{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(50px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes hd{from{opacity:0;clip-path:inset(0 0 100% 0);transform:translateY(28px)}to{opacity:1;clip-path:inset(-12px);transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>*{animation:none}.js .rv{opacity:1}.rv.in{animation:none}.js h2::after{transform:none}*{transition:none!important}}
+
+/* Admin Dashboard View */
+#adminView{display:none;position:relative;z-index:25;min-height:100vh;background:var(--bg);padding:24px}
+#adminView.active{display:block}
+body.admin-mode #publicSite,body.admin-mode #gl,body.admin-mode .wa{display:none}
+.awrap{max-width:1100px;margin:20px auto}
+.arow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+.astat{background:var(--pn);border:1px solid var(--ln);padding:16px;border-radius:4px}
+.astat span{color:var(--mut);font-size:14px}
+.astat strong{font:32px 'Bodoni Moda',Georgia,serif;color:var(--g1)}
+.apanel,.aitem{background:var(--pn);border:1px solid var(--ln);padding:22px;border-radius:5px;margin:16px 0}
+.aitem h3{font-size:24px;margin:0 0 8px}
+.ameta{font-size:13px;color:var(--g2)}
+.amessage{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 16px;color:var(--ink)}
+.aerror{color:#ff9b9b;margin-top:10px}
+.aempty{padding:30px;text-align:center;color:var(--mut)}
+.actrl{background:#090c16;color:var(--g1);border:1px solid var(--g2);padding:9px 13px;font:inherit;cursor:pointer;border-radius:2px;width:auto;margin:0}
+.actrl.gold{background:linear-gradient(135deg,var(--g1),var(--g2));color:#171103;font-weight:700}
+.actrl.danger{border-color:#a84444;color:#ff9b9b}
+@media(max-width:600px){#adminView{padding:14px}.awrap{margin:12px auto}.apanel,.aitem{padding:16px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div id="publicSite">
+<nav><a class="logo" href="#top">Aurum Studio</a><div class="nr"><div id="lk" class="nl"><a class="l" href="#services">Services</a><a class="l" href="#process">Process</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a></div><a class="btn gold sm" data-w="starting a project" href="https://wa.me/918910877339" target="_blank" rel="noopener">Enquire</a><button type="button" class="mb" aria-expanded="false" aria-controls="lk">Menu</button></div></nav>
+
+<header class="hero" id="top">
+<h1>Websites and apps your customers can’t ignore.</h1>
+<p>3D and 2D websites, plus iOS and Android apps, built personally by the founder.</p>
+<div class="row"><a class="btn gold" data-w="starting a project" href="https://wa.me/918910877339" target="_blank" rel="noopener">Message us on WhatsApp</a><a class="btn" href="#pricing">See packages</a></div>
+</header>
+
+<section id="services"><div class="wrap">
+<h2>Everything your brand needs online</h2>
+<p class="sub">Pick one service or combine them. Each project is designed and built personally by the founder.</p>
+<div class="svc">
+<a data-w="a 3D website" href="https://wa.me/918910877339" target="_blank" rel="noopener"><h3>3D websites</h3><p>Animated, interactive scenes that make visitors stop, explore and remember your brand.</p><span>Enquire on WhatsApp</span></a>
+<a data-w="a 2D website" href="https://wa.me/918910877339" target="_blank" rel="noopener"><h3>2D websites</h3><p>Fast, elegant, mobile-first pages that load quickly and turn visitors into customers.</p><span>Enquire on WhatsApp</span></a>
+<a data-w="an iOS app" href="https://wa.me/918910877339" target="_blank" rel="noopener"><h3>iOS apps</h3><p>Smooth, well-designed apps for iPhone and iPad.</p><span>Enquire on WhatsApp</span></a>
+<a data-w="an Android app" href="https://wa.me/918910877339" target="_blank" rel="noopener"><h3>Android apps</h3><p>Dependable apps built for the Android phones your customers already use.</p><span>Enquire on WhatsApp</span></a>
+</div></div></section>
+
+<section id="process"><div class="wrap">
+<h2>How a project works</h2>
+<p class="sub">Four clear steps, with the founder in every one of them.</p>
+<div class="steps">
+<div class="st"><b>1</b><div><h3>Tell us your goal</h3><p>Message us on WhatsApp about your business, your audience and what the site or app should do.</p></div></div>
+<div class="st"><b>2</b><div><h3>See the design</h3><p>We shape the look, layout and 3D or app concept, and you review it before the build starts.</p></div></div>
+<div class="st"><b>3</b><div><h3>We build it</h3><p>Your website or app is built, tested on phones and desktops, and refined with your feedback.</p></div></div>
+<div class="st"><b>4</b><div><h3>Launch and stay in touch</h3><p>We take it live, then stay available for questions and updates.</p></div></div>
+</div></div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Premium work, clear starting prices</h2>
+<p class="sub">Every project is tailored, so message us for an exact quote.</p>
+<div class="plans">
+<div class="plan"><h3>Silver</h3><div class="k">2D website</div><div class="price"><small>from</small>₹9,999</div><ul><li>Responsive 2D website, up to 5 pages</li><li>Contact form and WhatsApp button</li><li>Basic SEO setup</li><li>1 round of revisions</li></ul><a class="btn" data-w="the Silver package" href="https://wa.me/918910877339" target="_blank" rel="noopener">Choose Silver</a></div>
+<div class="plan best"><h3>Gold</h3><div class="k">3D website</div><div class="price"><small>from</small>₹24,999</div><ul><li>Custom animated 3D scene</li><li>Up to 7 sections</li><li>Optimised for phones and desktops</li><li>2 rounds of revisions</li></ul><a class="btn gold" data-w="the Gold package" href="https://wa.me/918910877339" target="_blank" rel="noopener">Choose Gold</a></div>
+<div class="plan"><h3>Platinum</h3><div class="k">Website and apps</div><div class="price"><small>from</small>₹59,999</div><ul><li>3D website</li><li>iOS and Android app</li><li>Brand styling across everything</li><li>Priority support</li></ul><a class="btn" data-w="the Platinum package" href="https://wa.me/918910877339" target="_blank" rel="noopener">Choose Platinum</a></div>
+</div></div></section>
+
+<section id="about"><div class="wrap">
+<h2>One founder, working directly with you</h2>
+<p class="sub">No sales team and no hand-offs. You talk to the person building your project.</p>
+<div class="split">
+<div><div class="av">SG</div><h3>Shreyasjeet Ganguly</h3><p class="role">Founder and lead developer</p>
+<p>I build professional, interactive, user-friendly websites that help businesses establish and strengthen their online presence, from the first idea to launch.</p>
+<p>My focus is front-end development, interactive web design, online branding and 3D web experiences, built with HTML, CSS and Python. I work in English, Hindi and Bengali.</p></div>
+<div><h3>Client stories</h3>
+<blockquote>“Placeholder: what the project was, and why this client chose Aurum Studio.”</blockquote>
+<blockquote>“Placeholder: the result they saw after launch.”</blockquote>
+<blockquote>“Placeholder: what it was like to work directly with the founder.”</blockquote>
+<a class="btn" data-w="becoming one of your first clients" href="https://wa.me/918910877339" target="_blank" rel="noopener">Become our first client</a></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Tell us about your project</h2>
+<p class="sub">Send an inquiry straight to WhatsApp, or reach out with the details below.</p>
+<div class="split">
+<div class="cd"><p><b>Phone and WhatsApp</b><br><a href="tel:+918910877339" target="_blank" rel="noopener">+91 8910877339</a></p><p><b>Email</b><br><a href="mailto:shreyasjeetgan@gmail.com" target="_blank" rel="noopener">shreyasjeetgan@gmail.com</a></p><p><b>Location</b><br>Kolkata, West Bengal, India, working with clients anywhere</p><a class="btn gold" data-w="starting a project" href="https://wa.me/918910877339" target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+<form id="enquiryForm"><input id="nm" name="name" aria-label="Your name" placeholder="Your name" autocomplete="name" required maxlength="100"><input id="em" name="email" type="email" aria-label="Your email" placeholder="Your email (optional)" maxlength="150"><select id="sv" name="service" aria-label="Service"><option>A 3D website</option><option>A 2D website</option><option>An iOS app</option><option>An Android app</option><option>A website and mobile apps</option></select><textarea id="ms" name="message" rows="4" aria-label="Your project" placeholder="Tell us about your project" required maxlength="3000"></textarea><button id="go" class="btn gold" type="submit">Send inquiry</button><p id="formStatus" role="status" aria-live="polite" style="color:var(--g1);margin-top:12px"></p></form>
+</div></div></section>
+
+<footer>© 2026 Aurum Studio. 3D and 2D websites, iOS and Android apps. <span style="float:right"><a href="#admin" id="openAdminLink">Admin</a></span></footer>
+</div>
+
+<a class="wa" data-w="starting a project" href="https://wa.me/918910877339" target="_blank" rel="noopener">Chat on WhatsApp</a>
+
+<!-- Integrated Admin View -->
+<div id="adminView" aria-live="polite">
+  <main class="awrap" id="adminLoginBox">
+    <div class="arow">
+      <a class="logo" href="#top" id="backToSite1">Aurum Studio</a>
+      <a href="#top" id="backToSite2">← Back to website</a>
+    </div>
+    <h1 style="font-size:42px;font-weight:500;margin:22px 0 8px;background:none;-webkit-text-fill-color:var(--ink);color:var(--ink)">Administrator access</h1>
+    <p style="color:var(--mut)">Private enquiry management dashboard.</p>
+    <div class="apanel">
+      <form id="adminLoginForm">
+        <label for="adminPassInput" style="display:block;margin-bottom:8px">Administrator password</label>
+        <input id="adminPassInput" type="password" autocomplete="current-password" required placeholder="Enter administrator password">
+        <button type="submit" class="actrl gold" style="padding:12px 20px">Log in securely</button>
+      </form>
+      <p id="adminLoginErr" class="aerror"></p>
+    </div>
+  </main>
+
+  <main class="awrap" id="adminDashBox" style="display:none">
+    <div class="arow">
+      <a class="logo" href="#top" id="backToSite3">Aurum Studio</a>
+      <div class="row">
+        <button type="button" id="exportCsvBtn" class="actrl">Export CSV</button>
+        <button type="button" id="adminLogoutBtn" class="actrl">Log out</button>
+      </div>
+    </div>
+    <h1 style="font-size:42px;font-weight:500;margin:20px 0 8px;background:none;-webkit-text-fill-color:var(--ink);color:var(--ink)">Enquiry dashboard</h1>
+    <p style="color:var(--mut)">Only signed-in administrators can see these submissions.</p>
+    <div class="agrid">
+      <div class="astat"><span>Total enquiries</span><br><strong id="statTotal">0</strong></div>
+      <div class="astat"><span>New enquiries</span><br><strong id="statNew">0</strong></div>
+      <div class="astat"><span>Contact requests today</span><br><strong id="statToday">0</strong></div>
+    </div>
+    <div id="enquiryList"></div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),WA='https://wa.me/918910877339?text=',rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ADMIN_PASS='Juno@2011',STORE_KEY='aurum_enquiries_v1';
+const ALLOWED_SERVICES=new Set(['A 3D website','A 2D website','An iOS app','An Android app','A website and mobile apps']);
+
+/* Sandbox-safe storage (works even inside Google Sites null-origin iframes) */
+let memStore=[],memAuthed=false;
+const loadEnquiries=()=>{
+ try{const raw=window.localStorage.getItem(STORE_KEY);const arr=raw?JSON.parse(raw):[];if(Array.isArray(arr)){memStore=arr;return arr}}catch(e){}
+ return memStore;
+};
+const saveEnquiries=arr=>{
+ memStore=arr;
+ try{window.localStorage.setItem(STORE_KEY,JSON.stringify(arr))}catch(e){}
+};
+const getAuthed=()=>{
+ try{if(window.sessionStorage.getItem('aurum_admin_auth')==='1')return true}catch(e){}
+ return memAuthed;
+};
+const setAuthed=v=>{
+ memAuthed=v;
+ try{if(v)window.sessionStorage.setItem('aurum_admin_auth','1');else window.sessionStorage.removeItem('aurum_admin_auth')}catch(e){}
+};
+
+document.querySelectorAll('[data-w]').forEach(a=>{a.href=WA+encodeURIComponent('Hi Aurum Studio! I want to enquire about '+a.dataset.w+'.');a.target='_blank';a.rel='noopener'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const form=$('enquiryForm'),status=$('formStatus'),submit=$('go');
+form.addEventListener('submit',ev=>{
+ ev.preventDefault();status.textContent='Sending your enquiry…';submit.disabled=true;
+ const name=$('nm').value.trim(),email=$('em').value.trim(),service=$('sv').value.trim(),message=$('ms').value.trim();
+ if(!name||name.length>100||!message||message.length>3000){status.textContent='Please enter your name and a project message.';submit.disabled=false;return}
+ if(email&&(email.length>150||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))){status.textContent='Please enter a valid email address.';submit.disabled=false;return}
+ if(!ALLOWED_SERVICES.has(service)){status.textContent='Please select a valid service.';submit.disabled=false;return}
+ const list=loadEnquiries();
+ const nextId=list.reduce((m,x)=>Math.max(m,Number(x.id)||0),0)+1;
+ const created_at=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+ list.unshift({id:nextId,name,email,service,message,created_at,status:'New'});
+ saveEnquiries(list);
+ status.textContent='Thank you! Your enquiry has been received. We will contact you soon.';
+ form.reset();submit.disabled=false;
+});
+
+/* Admin View & Dashboard */
+let adminOpen=false;
+const adminView=$('adminView'),loginBox=$('adminLoginBox'),dashBox=$('adminDashBox'),loginErr=$('adminLoginErr');
+
+const renderDashboard=()=>{
+ const list=loadEnquiries();
+ const todayStr=new Date().toISOString().slice(0,10);
+ $('statTotal').textContent=String(list.length);
+ $('statNew').textContent=String(list.filter(e=>e.status==='New').length);
+ $('statToday').textContent=String(list.filter(e=>(e.created_at||'').slice(0,10)===todayStr).length);
+ const box=$('enquiryList');
+ if(!list.length){box.innerHTML='<div class="apanel aempty">No enquiries received yet.</div>';return}
+ box.innerHTML=list.map(e=>`
+  <article class="aitem">
+   <div class="arow"><h3>#${Number(e.id)} · ${esc(e.name)}</h3><span class="ameta">${esc(e.status)} · ${esc(e.created_at)}</span></div>
+   <p style="color:var(--mut);margin-top:8px"><b style="color:var(--ink)">Service:</b> ${esc(e.service)}<br><b style="color:var(--ink)">Email:</b> ${e.email?esc(e.email):'Not provided'}</p>
+   <p class="amessage">${esc(e.message)}</p>
+   <div class="arow">
+    <div class="row" style="align-items:center">
+     <select class="actrl" data-status-id="${Number(e.id)}">
+      <option ${e.status==='New'?'selected':''}>New</option>
+      <option ${e.status==='Contacted'?'selected':''}>Contacted</option>
+      <option ${e.status==='Completed'?'selected':''}>Completed</option>
+     </select>
+     <button type="button" class="actrl gold" data-save-id="${Number(e.id)}">Update status</button>
+     <button type="button" class="actrl danger" data-del-id="${Number(e.id)}">Delete</button>
+    </div>
+    ${e.email?`<a href="mailto:${esc(e.email)}" target="_blank" rel="noopener">Email customer</a>`:''}
+   </div>
+  </article>
+ `).join('');
+};
+
+$('enquiryList').addEventListener('click',ev=>{
+ const saveId=ev.target.dataset.saveId;
+ if(saveId){
+  const id=Number(saveId);
+  const sel=document.querySelector(`select[data-status-id="${id}"]`);
+  if(sel&&['New','Contacted','Completed'].includes(sel.value)){
+   const list=loadEnquiries().map(x=>Number(x.id)===id?{...x,status:sel.value}:x);
+   saveEnquiries(list);renderDashboard();
+  }
+ }
+ const delId=ev.target.dataset.delId;
+ if(delId){
+  const id=Number(delId);
+  const list=loadEnquiries().filter(x=>Number(x.id)!==id);
+  saveEnquiries(list);renderDashboard();
+ }
+});
+
+const syncRoute=()=>{
+ document.body.classList.toggle('admin-mode',adminOpen);
+ adminView.classList.toggle('active',adminOpen);
+ if(adminOpen){
+  loginErr.textContent='';
+  if(getAuthed()){loginBox.style.display='none';dashBox.style.display='block';renderDashboard()}
+  else{dashBox.style.display='none';loginBox.style.display='block'}
+  window.scrollTo(0,0);
+ }
+};
+
+$('openAdminLink').addEventListener('click',ev=>{ev.preventDefault();adminOpen=true;syncRoute()});
+['backToSite1','backToSite2','backToSite3'].forEach(id=>$(id).addEventListener('click',ev=>{ev.preventDefault();adminOpen=false;syncRoute()}));
+
+$('adminLoginForm').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const val=$('adminPassInput').value;
+ if(val===ADMIN_PASS){
+  setAuthed(true);
+  $('adminPassInput').value='';
+  loginErr.textContent='';
+  syncRoute();
+ }else{
+  loginErr.textContent='Incorrect password.';
+ }
+});
+
+$('adminLogoutBtn').addEventListener('click',()=>{
+ setAuthed(false);
+ syncRoute();
+});
+
+$('exportCsvBtn').addEventListener('click',()=>{
+ const list=loadEnquiries();
+ const rows=[['ID','Name','Email','Service','Status','Created At','Message'],...list.map(e=>[e.id,e.name,e.email||'',e.service,e.status,e.created_at,e.message])];
+ const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+ const a=document.createElement('a');
+ a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+ a.download='aurum_enquiries.csv';
+ document.body.appendChild(a);a.click();a.remove();
+});
+
+/* Scroll Progress, Mobile Menu & Reveal Animations */
+const nv=document.querySelector('nav'),de=document.documentElement,stp=document.querySelector('.steps'),ix=e=>[...e.parentNode.children].indexOf(e);
+const pr=()=>{
+ const maxScroll=Math.max(1,de.scrollHeight-innerHeight);
+ nv.style.setProperty('--p',Math.min(1,scrollY/maxScroll));
+ if(stp){const r=stp.getBoundingClientRect();stp.style.setProperty('--f',Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3))))}
+};
+addEventListener('scroll',pr,{passive:true});pr();
+const mb=document.querySelector('.mb'),cl=()=>{nv.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+mb.onclick=()=>mb.setAttribute('aria-expanded',nv.classList.toggle('open'));
+document.querySelectorAll('.nl a').forEach(a=>a.addEventListener('click',cl));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -4% 0px'});
+[['h2','',0,0],['.sub','',.12,0],['.svc a','l',0,.12],['.plan','z',0,.15],['.st','',0,.15],['.split>div:first-child>*','l',0,.1],['.split>div:last-child>*','r',0,.1]].forEach(([q,a,b,s])=>document.querySelectorAll(q).forEach(e=>{e.classList.add('rv');if(a)e.dataset.a=a;e.style.setProperty('--d',(b+ix(e)*s)+'s');io.observe(e)}));
+
+/* 3D WebGL Scene */
+try{
+const T=THREE,cv=$('gl'),R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const S=new T.Scene(),C=new T.PerspectiveCamera(50,1,.1,100),W=new T.Group();
+S.fog=new T.Fog(0x090c16,12,32);S.add(W,new T.AmbientLight(0xffe2a0,.7));
+const L1=new T.PointLight(0xffd36a,2.4,40),L2=new T.PointLight(0xfff0c8,1.3,40);L1.position.set(5,5,6);L2.position.set(-6,-2,5);S.add(L1,L2);
+const gold=new T.MeshStandardMaterial({color:0xd4af37,metalness:.6,roughness:.32,emissive:0x3a2a00}),dark=new T.MeshStandardMaterial({color:0x151a2e,metalness:.5,roughness:.45});
+const edge=g=>new T.LineSegments(new T.EdgesGeometry(g),new T.LineBasicMaterial({color:0xf0d878}));
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),t=new T.CanvasTexture(c),o={t,draw:a=>{f(x,w,h,a);t.needsUpdate=true}};o.draw(0);return o};
+const mat=o=>new T.MeshBasicMaterial({map:o.t});
+const scr=tex(512,320,(x,w,h,a)=>{x.fillStyle='#090c16';x.fillRect(0,0,w,h);const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#f4de94');g.addColorStop(1,'#a8780c');x.fillStyle=g;x.fillRect(0,0,w,28);x.fillStyle='#090c16';x.font='700 14px sans-serif';x.fillText('AURUM STUDIO',14,19);x.fillStyle=g;x.font='700 40px Georgia,serif';x.fillText('Build. Shine.',30,105);x.fillStyle='#a9a38f';x.font='14px sans-serif';x.fillText('3D websites, iOS and Android apps',32,132);for(let i=0;i<3;i++){const hl=Math.floor(a*1.2)%3===i;x.strokeStyle=hl?'#f4de94':'#5b4a1a';x.lineWidth=hl?3:1.5;x.strokeRect(30+i*154,170,138,110);x.fillStyle=g;x.fillRect(42+i*154,184,60,8);x.fillStyle='#262c47';x.fillRect(42+i*154,204,100,6);x.fillRect(42+i*154,218,80,6)}x.fillStyle='rgba(244,222,148,.18)';x.fillRect(0,(a*60)%h,w,3)});
+const kb=tex(512,320,(x,w,h)=>{x.fillStyle='#0a0d19';x.fillRect(0,0,w,h);x.fillStyle='rgba(212,175,55,.6)';for(let r=0;r<5;r++)for(let c=0;c<13;c++)x.fillRect(14+c*37,16+r*34,30,26);x.strokeStyle='#d4af37';x.lineWidth=2;x.strokeRect(186,196,140,100)});
+const lap=new T.Group(),bb=new T.BoxGeometry(3.2,.1,2.1),lb=new T.BoxGeometry(3.2,2.1,.07);W.add(lap);
+lap.add(new T.Mesh(bb,dark),edge(bb));
+const k=new T.Mesh(new T.PlaneGeometry(2.9,1.8),mat(kb));k.rotation.x=-Math.PI/2;k.position.set(0,.056,.05);lap.add(k);
+const hg=new T.Group(),lid=new T.Mesh(lb,dark),le=edge(lb),sc=new T.Mesh(new T.PlaneGeometry(3,1.9),mat(scr));
+hg.position.set(0,.05,-1.05);hg.rotation.x=-.3;lid.position.y=le.position.y=1.05;sc.position.set(0,1.05,.04);hg.add(lid,le,sc);lap.add(hg);
+const phone=(lbl,px,ry)=>{const g=new T.Group(),b=new T.BoxGeometry(.78,1.52,.07);g.add(new T.Mesh(b,dark),edge(b));
+const o=tex(156,304,(x,w,h)=>{x.fillStyle='#090c16';x.fillRect(0,0,w,h);const q=x.createLinearGradient(0,0,w,h);q.addColorStop(0,'#f4de94');q.addColorStop(1,'#8a6508');x.fillStyle=q;x.fillRect(12,34,w-24,96);x.fillStyle='#090c16';x.font='700 24px sans-serif';x.fillText(lbl,26,92);for(let i=0;i<8;i++){x.fillStyle=i%3?'#262c47':'#d4af37';x.fillRect(14+(i%4)*35,150+Math.floor(i/4)*42,29,29)}x.fillStyle='#d4af37';x.fillRect(46,286,64,4)});
+const s=new T.Mesh(new T.PlaneGeometry(.68,1.42),mat(o));s.position.z=.04;g.add(s);g.position.set(px,-.2,.9);g.rotation.y=ry;return g};
+const ph=[phone('iOS',-2.55,.45),phone('Android',2.55,-.45)];W.add(...ph);
+const ig=new T.IcosahedronGeometry(1,2),gb=new T.Group();
+gb.add(new T.Mesh(ig,new T.MeshBasicMaterial({color:0xe6c35c,wireframe:true,transparent:true,opacity:.4})),new T.Points(ig,new T.PointsMaterial({color:0xffe08a,size:.06})),new T.Mesh(new T.SphereGeometry(.55,32,32),gold));
+gb.position.set(-2.9,2,-1.4);W.add(gb);
+const rg=[[3.7,.5,.2,.35],[4.4,1.25,-.4,-.25],[5.2,.2,.9,.18]].map(([r,rx,rz,s])=>{const p=new T.Group(),t=new T.Group(),m=new T.Mesh(new T.SphereGeometry(.09,16,16),gold);p.rotation.set(rx,0,rz);m.position.x=r;t.add(new T.Mesh(new T.TorusGeometry(r,.012,8,220),gold),m);p.add(t);W.add(p);return[t,s]});
+const gs=[new T.OctahedronGeometry(.3),new T.TorusKnotGeometry(.2,.06,64,8),new T.BoxGeometry(.4,.4,.4),new T.DodecahedronGeometry(.3),new T.TetrahedronGeometry(.32)];
+const fl=[...Array(18)].map((_,i)=>{const g=gs[i%5],m=new T.Mesh(g,i%3?gold:dark),a=i*2.4,r=4.5+Math.random()*4;m.add(edge(g));m.position.set(Math.cos(a)*r,(Math.random()-.5)*8,Math.sin(a)*r*.5-4);m.userData={s:.3+Math.random()*.7,o:Math.random()*6};S.add(m);return m});
+const N=800,pa=new Float32Array(N*3);for(let i=0;i<N*3;i++)pa[i]=(Math.random()-.5)*24;
+const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pa,3));
+const pts=new T.Points(pg,new T.PointsMaterial({color:0xe6c35c,size:.05,transparent:true,opacity:.8}));S.add(pts);
+const gr=new T.GridHelper(40,40,0xd9b44a,0x3a2f10);gr.position.y=-4.2;gr.material.transparent=true;gr.material.opacity=.28;S.add(gr);
+let mx=0,my=0,sp=0,f=0,ps=scrollY,vel=0;const mv=rm?0:1,ck=new T.Clock();
+addEventListener('pointermove',e=>{if(!rm){mx=e.clientX/Math.max(1,innerWidth)-.5;my=e.clientY/Math.max(1,innerHeight)-.5}});
+const sc2=()=>{sp=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))};addEventListener('scroll',sc2,{passive:true});sc2();
+const rs=()=>{const w=Math.max(300,innerWidth),h=Math.max(300,innerHeight),d=w>900;R.setSize(w,h,false);C.aspect=w/h;C.fov=d?50:66;C.updateProjectionMatrix();W.position.set(d?2.4:0,d?-.2:-2.1,0);W.scale.setScalar(d?1:Math.min(1,w/620))};
+addEventListener('resize',rs);rs();C.position.set(0,.7,9);
+(function loop(){requestAnimationFrame(loop);const t=ck.getElapsedTime()*mv;
+lap.rotation.y=Math.sin(t*.4)*.25+mx*.6-sp*2.4;lap.position.y=-1+Math.sin(t*1.2)*.06;W.rotation.y=sp*1.2;
+C.position.x+=(mx*1.4-C.position.x)*.05;C.position.y+=(.7-my*.9-sp*1.5-C.position.y)*.05;C.position.z+=(9+sp*5-C.position.z)*.05;C.lookAt(0,-sp*1.2,0);
+vel+=(Math.abs(scrollY-ps)-vel)*.12;ps=scrollY;const bo=1+Math.min(vel,50)*.12*mv;
+rg.forEach(([r,s])=>{r.rotation.z+=s*.02*mv*bo;r.parent.scale.setScalar(1+sp*.5)});
+gb.rotation.y+=.008*mv*bo;gb.rotation.x=Math.sin(t*.3)*.4;gb.position.set(-2.9+sp*3.6,2-sp*3.2,-1.4+sp*2.5);gb.scale.setScalar(1+sp*.6);
+ph.forEach((p,i)=>{const d=i?1:-1;p.position.x=d*(2.55+sp*2.2);p.rotation.y=-d*(.45+sp*1.4)});
+fl.forEach(m=>{const u=m.userData;m.rotation.x+=.004*u.s*mv*bo;m.rotation.y+=.007*u.s*mv*bo;m.position.y+=Math.sin(t*u.s+u.o)*.003*mv});
+gr.position.z=(t*.5)%1;pts.rotation.y+=.0006*mv*bo;pts.rotation.x=sp*.6;cv.style.opacity=Math.max(.35,1-sp*1.4);
+if(f++%4===0)scr.draw(t);R.render(S,C)})();
+}catch(e){$('gl').style.display='none'}
+})();
+</script>
+</body>
+</html>
